@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surisetty Thanmai Krishna Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Poppins:wght@600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      scroll-behavior: smooth;
+      color: #333;
+      background: #f0f4f8;
+    }
+
+    /* Container for sidebar and main content */
+    .container {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar styling */
+    .sidebar {
+      flex: 0 0 260px;
+      background-color: #2b7a78;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      position: fixed;
+      height: 100vh;
+      width: 260px;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+
+    .sidebar img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      object-fit: cover;
+      border: 3px solid #84cc16;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px #a3e635, 0 0 20px #4d7c0f;
+      }
+      to {
+        box-shadow: 0 0 20px #bef264, 0 0 30px #84cc16;
+      }
+    }
+
+    .sidebar h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    nav {
+      width: 100%;
+    }
+
+    nav a {
+      display: block;
+      color: #d9e2ec;
+      padding: 12px 0;
+      text-decoration: none;
+      font-weight: 600;
+      border-left: 4px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: #84cc16;
+      color: white;
+      border-left-color: white;
+      padding-left: 1rem;
+    }
+
+    /* Main content styling */
+    main.content {
+      margin-left: 260px;
+      padding: 2rem 3rem;
+      overflow-y: auto;
+      height: 100vh;
+    }
+
+    main.content section {
+      margin-bottom: 4rem;
+    }
+
+    main.content h1,
+    main.content h2 {
+      color: #2b7a78;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeInUp 1s forwards;
+    }
+
+    main.content h1 {
+      font-size: 2.8rem;
+      animation-delay: 0.2s;
+    }
+
+    main.content h2 {
+      font-size: 2rem;
+      animation-delay: 0.4s;
+    }
+
+    main.content p, main.content ul {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 700px;
+      animation: fadeInUp 1s forwards;
+      opacity: 0;
+      animation-delay: 0.6s;
+    }
+
+    main.content ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+    }
+
+    .project {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .project h3 {
+      margin-top: 0;
+      color: #84cc16;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 1rem 0;
+      }
+      .sidebar img {
+        width: 70px;
+        height: 70px;
+        border-width: 2px;
+      }
+      nav a {
+        padding: 0.5rem 1rem;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+      }
+      nav a:hover,
+      nav a.active {
+        background: none;
+        border-left: none;
+        border-bottom: 2px solid #fff;
+        color: #fff;
+        padding-left: 1rem;
+      }
+      main.content {
+        margin: 0;
+        padding: 1rem;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <img src="https://avatars.githubusercontent.com/u/yourprofile" alt="Profile Photo" />
+      <h2>Surisetty Thanmai Krishna</h2>
+      <nav>
+        <a href="#about" class="active">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="about">
+        <h1>About Me</h1>
+        <p>
+          Motivated and passionate developer with strong expertise in front-end development and artificial intelligence. Experienced in building full-stack web applications, AI-driven solutions, and real-time translation systems. Skilled in JavaScript, Python, React.js, and data analysis libraries, with a proven track record of collaborative project development and continuous learning to deliver impactful technical solutions.
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills</h2>
+        <ul>
+          <li>Languages: C, Java, HTML, JavaScript</li>
+          <li>Frameworks/Libraries: Bootstrap, NumPy, Pandas</li>
+          <li>Developer Tools: Git/GitHub, Google Colab, VS Code, Anaconda</li>
+          <li>Databases: MySQL, SQLite</li>
+          <li>Academic Coursework: Data Structures, OS, CN, OOP, DBMS, Windows/Unix/Linux Fundamentals</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="project">
+          <h3>Smart Hospital Management System</h3>
+          <p><strong>Technologies:</strong> JavaScript, React.js, Node.js, MySQL, MongoDB</p>
+          <p>Developed a full-stack hospital management platform supporting Admin, Doctor, and Patient roles. Streamlines appointment booking and doctor scheduling with a secure, scalable, user-friendly system.</p>
+        </div>
+
+        <div class="project">
+          <h3>Health and Fitness Web App</h3>
+          <p><strong>Technologies:</strong> Python, Streamlit, Pandas, NumPy, Matplotlib</p>
+          <p>Interactive app for BMI calculation, health insights, diet plans, and fitness tracking with personalized recommendations.</p>
+        </div>
+
+        <div class="project">
+          <h3>Real-time Sign Language Translator</h3>
+          <p><strong>Technologies:</strong> Python, OpenCV, MediaPipe, TensorFlow</p>
+          <p>Real-time translator converting hand gestures into text and speech using a webcam to enhance accessibility for hearing- and speech-impaired users.</p>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <ul>
+          <li>NPTEL: Forest and its Management, Soft Skills, Conservation Geography</li>
+          <li>Coursera: Multiple technical certifications</li>
+          <li>AI Engineer Certificate from One Roadmap</li>
+        </ul>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <ul>
+          <li><strong>B.Tech in Computer Science</strong><br>
+              Kalasalingam Academy of Research and Education, Madurai<br>
+              Expected: 2026 &ndash; CGPA: 7.33/10
+          </li>
+          <li><strong>Intermediate (MPC)</strong><br>
+              Narayana Junior College, AP<br>
+              2020-2022 &ndash; Percentage: 77%
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:thanmaiswathi13@gmail.com">thanmaiswathi13@gmail.com</a></p>
+        <p>Phone: +91 6304056016</p>
+        <p>
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a> |
+          <a href="https://github.com/yourprofile" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('main.content section');
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - sectionHeight / 3) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
